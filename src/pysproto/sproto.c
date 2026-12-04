@@ -131,9 +131,9 @@ count_array(const uint8_t * stream) {
 		if (length < SIZEOF_LENGTH)
 			return -1;
 		nsz = todword(stream);
-		nsz += SIZEOF_LENGTH;
-		if (nsz > length)
+		if (nsz > length - SIZEOF_LENGTH)
 			return -1;
+		nsz += SIZEOF_LENGTH;
 		++n;
 		stream += nsz;
 		length -= nsz;
@@ -163,7 +163,7 @@ struct_field(const uint8_t * stream, size_t sz) {
 		if (sz < SIZEOF_LENGTH)
 			return -1;
 		dsz = todword(stream);
-		if (sz < SIZEOF_LENGTH + dsz)
+		if (dsz > sz - SIZEOF_LENGTH)
 			return -1;
 		stream += SIZEOF_LENGTH + dsz;
 		sz -= SIZEOF_LENGTH + dsz;
